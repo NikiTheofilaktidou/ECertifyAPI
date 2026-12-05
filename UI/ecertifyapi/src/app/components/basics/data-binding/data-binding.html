@@ -43,17 +43,39 @@
   <div class="status-box" [class.green]="isActive">     
     Status: Active
   </div>
-    </div>
+  </div>
 
 
       <!-- Section 3: Event Binding -->
   <div class="binding-card mb-4">
     <h2>Event Binding</h2>
-    <button class="btn btn-primary" [disabled]="isDisabled" (click)="handleClick()">Click Me!</button>
-    <p>{{message}}</p>
-  <input type="text" (mouseover)="onMouseOver()" (mouseleave)="onMouseLeave()" (input)="onInput($event)" placeholder="Type something..." />
-  <p>You typed:  {{inputMessage}}</p>
+    <button class="btn btn-primary" (click)="handleClick()" >Click Me!</button>
+    <p>{{ clickMessage}}</p>
+    <input (input)="onInput($event)" placeholder="Type something..."  class="form-control"/>
+    <p>You typed: {{ inputMessage }}</p>
 
-  <div class="status-box" >
-    </div>
+  <div type="text" (mouseover)="onMouseOver()" (mouseleave)="onMouseLeave()" (input)="onInput($event)" placeholder="Type something...">
+    Hover over me!</div>
+
+  <p>{{ message }}</p>
+</div>
+
+      <!-- Section 4: Two-way Binding -->
+  <div class="binding-card mb-4">
+    <h2>Two-Way Data Binding</h2>
+    <input [(ngModel)]="username" placeholder="Enter your name" class="input"/>
+    <p>Hello, {{ username }}</p>
+
+  <label>
+    <input [(ngModel)]="isChecked" type="checkbox" /> Check me
+  </label>
+  <p>Checkbox is {{ isChecked ? 'checked' : 'unchecked' }}</p>
+
+  <select [(ngModel)]="selectedOption" class="form-select">
+    <option value="option1">Option 1</option>
+    <option value="option2">Option 2</option>
+</select>
+<p>Selected Option: {{ selectedOption }}</p>
+
+ </div>
 </div>

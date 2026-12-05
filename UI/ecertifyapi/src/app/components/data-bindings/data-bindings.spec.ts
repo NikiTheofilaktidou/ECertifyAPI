@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { About } from './about';
+import { DataBindings } from './data-bindings';
 
-describe('About', () => {
-  let component: About;
-  let fixture: ComponentFixture<About>;
+describe('DataBindings', () => {
+  let component: DataBindings;
+  let fixture: ComponentFixture<DataBindings>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [About],
+      imports: [DataBindings],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(About);
+    fixture = TestBed.createComponent(DataBindings);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

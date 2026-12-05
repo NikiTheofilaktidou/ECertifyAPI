@@ -9,4 +9,14 @@ import { RouterModule } from '@angular/router';
   styleUrl: './header.css',
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+  toggleLogin: boolean = false;
+
+  loginLogout() {
+    return alert('You need to make an account!');
+  }
+
+  signUp() {
+    return alert('Hi c:');
+  }
+}

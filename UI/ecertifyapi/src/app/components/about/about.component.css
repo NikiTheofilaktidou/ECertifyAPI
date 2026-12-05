@@ -1,0 +1,140 @@
+.about-page {
+  padding-bottom: 60px;
+  color: #333;
+}
+
+.about-hero {
+  padding-top: 70px;
+  padding-bottom: 60px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #e8f1ff;
+  color: #0d6efd;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.about-hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.about-hero h1 span {
+  color: #0d6efd;
+}
+
+.about-hero p {
+  color: #666;
+  font-size: 18px;
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.about-content {
+  padding-top: 35px;
+  padding-bottom: 55px;
+}
+
+.about-content h2,
+.mission-section h2,
+.values-section h2 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.about-image-box {
+  background: #eaf2ff;
+  border-radius: 18px;
+  padding: 55px 25px;
+  text-align: center;
+}
+
+.about-emoji {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
+
+.about-image-box h3 {
+  font-weight: 700;
+  color: #0d6efd;
+}
+
+.about-image-box p {
+  margin-bottom: 0;
+}
+
+.mission-section {
+  background: #f5f8ff;
+  padding: 45px 30px;
+  border-radius: 18px;
+  margin-bottom: 60px;
+}
+
+.mission-section p {
+  max-width: 750px;
+  margin: auto;
+  color: #666;
+  line-height: 1.8;
+}
+
+.values-section {
+  padding-bottom: 20px;
+}
+
+.values-section>div:first-child p {
+  color: #777;
+}
+
+.value-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 15px;
+  padding: 30px 25px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.value-icon {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.value-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.value-card p {
+  color: #777;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 32px;
+  }
+
+  .about-hero {
+    padding-top: 45px;
+  }
+}

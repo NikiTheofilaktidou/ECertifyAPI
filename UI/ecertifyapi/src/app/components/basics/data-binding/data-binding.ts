@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-data-binding',
   styleUrl: './data-binding.css',
   templateUrl: './data-binding.html',
@@ -15,6 +16,7 @@ export class DataBinding {
   quantity: number = 3;
   message: string = '';
   inputMessage: string = '';
+  clickMessage: string = '';
 
 
 
@@ -34,11 +36,16 @@ onMouseOver() {
 }
 
 onMouseLeave() {
-  this.message = 'Mouse left!';
+  this.message = 'Mouse left the element!';
 }
 
 onInput(event: any) {
   this.inputMessage = event.target.value;
 }
 
+
+//Two-way Binding example
+username: string = '';
+isChecked: boolean = false;
+selectedOption: string = 'option1';
 }
