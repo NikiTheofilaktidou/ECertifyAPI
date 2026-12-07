@@ -5,7 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
+	<PropertyGroup>
+		<LastModified>12.07.2026 23:58</LastModified>
+	</PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="17.0.0" />
 	  <PackageReference Include="FluentValidation" Version="12.2.0" />

@@ -21,11 +21,9 @@ namespace ECertifyAPI.Application
             CreateMap<UpdateQuestionDTO, Question>().ForMember(dest => dest.Choices, opt => opt.Ignore()).ForAllMembers(options => options.Condition((src, DestinationMemberNamingConvention, srcMember) => srcMember != null));
 
             CreateMap<Choice, ChoiceDTO>().ReverseMap();
-    //.ForMember(dest => dest.Question, opt => opt.Ignore())
-    //.ForMember(dest => dest.QuestionId, opt => opt.Ignore()); CreateMap<CreateChoiceDTO, Choice>().ReverseMap();
+            CreateMap<CreateChoiceDTO, Choice>();
             CreateMap<ChoiceDTO, UpdateChoiceDTO>().ForAllMembers(options => options.Condition((src, DestinationMemberNamingConvention, srcMember) => srcMember != null));
             CreateMap<UpdateChoiceDTO, Choice>().ForAllMembers(options => options.Condition((src, DestinationMemberNamingConvention, srcMember) => srcMember != null));
         }
-        //.ForMember(dest => dest.Choices, opt => opt.Ignore())
     }
 }
