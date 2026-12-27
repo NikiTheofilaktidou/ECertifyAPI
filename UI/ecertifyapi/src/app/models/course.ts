@@ -3,5 +3,5 @@ export interface Course {
     title: string;
     description: string;
     questionsAvailable: number;
-    questionsCount: number;
+    questionCount: number;
 }

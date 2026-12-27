@@ -2,10 +2,12 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Course } from '../../models/course';
 import { CoursesService } from '../../services/courses.service';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { TechFilter } from '../tech-filter/tech-filter';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [CommonModule, TechFilter],
+  imports: [CommonModule, TechFilter, FormsModule],
   selector: 'app-courses',
   styleUrl: './courses.css',
   templateUrl: './courses.html',
@@ -16,7 +18,7 @@ export class Courses implements OnInit {
   onlyAvailableTest = false;
   technologySelected: string = 'Azure'; // Default selected technology
   techData = [
-    { name: 'Angular', image: '../../../assets/technologies/angular.svg' },
+    { name: 'Angular New', image: '../../../assets/technologies/angular.svg' },
     { name: 'React', image: '../../../assets/technologies/react.svg' },
     { name: 'Azure', image: '../../../assets/technologies/azure.svg' },
     {
@@ -39,6 +41,7 @@ export class Courses implements OnInit {
   filteredCourses: Course[] = [];
 
   private courseService = inject(CoursesService);
+  private router = inject(Router);
 
   ngOnInit(): void {
     this.loadCourses();
@@ -64,17 +67,27 @@ export class Courses implements OnInit {
         .toLocaleLowerCase()
         .startsWith(this.technologySelected.toLocaleLowerCase())
     );
-      if (this.onlyAvailableTest) {
+    if (this.onlyAvailableTest) {
       filtered = filtered.filter((course) => course.questionsAvailable);
     }
 
     this.filteredCourses = filtered;
   }
 
-    getCoursesForTech(tech: string): Course[] {
+  getCoursesForTech(tech: string): Course[] {
     return this.courses.filter((course) =>
       course.title.toLocaleLowerCase().startsWith(tech.toLocaleLowerCase())
     );
   }
 
+  startTest(courseId: string): void {
+    console.log(`Start test for course ID: ${courseId}`);
+
+    // Store data in session storage or local storage
+    // sessionStorage.setItem('userId', this.userId.toString());
+    sessionStorage.setItem('courseId', courseId);
+
+    // Navigate to the start-a-test route
+    this.router.navigate(['/exam/start']);
+  }
 }
