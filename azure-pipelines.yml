@@ -44,7 +44,7 @@ steps:
     displayName: Deploy frontend to Azure
     inputs:
       ConnectionType: AzureRM
-      azureSubscription: 'ecertify-azure-connection'
+      azureSubscription: 'ecertify-deploy-connection'
       appType: webAppLinux
       WebAppName: 'ecertify-web-prod'
       packageForLinux: '$(Build.ArtifactStagingDirectory)/frontend.zip'
