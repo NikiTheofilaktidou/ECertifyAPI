@@ -4,7 +4,7 @@
 
 import { EnvironmentConfiguration } from "../app/models/environment-configuration";
 
-const serverUrl = 'https://ecertify-web.azurewebsites.net/api';
+const serverUrl = 'https://ecertify-web-prod-fye8gcd9cpcgd9cc.italynorth-01.azurewebsites.net/api';
 
 // The list of file replacements can be found in `angular.json`.
 export const environment: EnvironmentConfiguration = {
@@ -14,8 +14,8 @@ export const environment: EnvironmentConfiguration = {
   entraIdConfig: {
     clientId: '1e46a58c-bf27-40cc-9ce4-346c1c044eb4',
     authority: 'https://ecertifynew.ciamlogin.com',
-    redirectUri: 'https://ecertify-web.azurewebsites.net/auth',
-    postLogoutRedirectUri: 'https://ecertify-web.azurewebsites.net/api/courses',
+    redirectUri: 'https://ecertify-web-prod-fye8gcd9cpcgd9cc.italynorth-01.azurewebsites.net/auth',
+    postLogoutRedirectUri: 'https://ecertify-web-prod-fye8gcd9cpcgd9cc.italynorth-01.azurewebsites.net/api/courses',
     scopeUrls: {
       userReadScope: 'api://f4d4bf68-2207-49ea-b7c9-19272121f8a5/User.Read',
       userWriteScope: 'api://f4d4bf68-2207-49ea-b7c9-19272121f8a5/User.Write'
