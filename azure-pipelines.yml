@@ -1,3 +1,4 @@
+
 trigger:
   branches:
     include:
@@ -10,10 +11,10 @@ steps:
   - checkout: self
     clean: true
 
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
-      versionSpec: '24.x'
-    displayName: Install Node.js
+      version: '24.x'
+    displayName: Install Node.js 24
 
   - script: npm ci
     workingDirectory: '$(Build.SourcesDirectory)/UI/ecertifyapi'
@@ -23,9 +24,27 @@ steps:
     workingDirectory: '$(Build.SourcesDirectory)/UI/ecertifyapi'
     displayName: Build frontend
 
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(Build.SourcesDirectory)/UI/ecertifyapi/dist/ecertfyapi'
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+      replaceExistingArchive: true
+    displayName: Package frontend
+
   - task: PublishBuildArtifacts@1
     inputs:
-      PathtoPublish: '$(Build.SourcesDirectory)/UI/ecertifyapi/dist/ecertfyapi'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/frontend.zip'
       ArtifactName: frontend
       publishLocation: Container
-    displayName: Publish frontend build
+    displayName: Publish frontend artifact
+
+  - task: AzureRmWebAppDeployment@5
+    displayName: Deploy frontend to Azure
+    inputs:
+      ConnectionType: AzureRM
+      azureSubscription: 'ecertify-azure-connection'
+      appType: webAppLinux
+      WebAppName: 'ecertify-web-prod'
+      packageForLinux: '$(Build.ArtifactStagingDirectory)/frontend.zip'
