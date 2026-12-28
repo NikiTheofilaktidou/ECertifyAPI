@@ -1,0 +1,50 @@
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    clean: true
+
+  - task: UseNode@1
+    inputs:
+      version: '24.x'
+    displayName: Install Node.js 24
+
+  - script: npm ci
+    workingDirectory: '$(Build.SourcesDirectory)/UI/ecertifyapi'
+    displayName: Install frontend dependencies
+
+  - script: npm run build
+    workingDirectory: '$(Build.SourcesDirectory)/UI/ecertifyapi'
+    displayName: Build frontend
+
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(Build.SourcesDirectory)/UI/ecertifyapi/dist/ecertfyapi'
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+      replaceExistingArchive: true
+    displayName: Package frontend
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+      ArtifactName: frontend
+      publishLocation: Container
+    displayName: Publish frontend artifact
+
+  - task: AzureRmWebAppDeployment@5
+    displayName: Deploy frontend to Azure
+    inputs:
+      ConnectionType: AzureRM
+      azureSubscription: 'ecertify-deploy-connection'
+      appType: webAppLinux
+      WebAppName: 'ecertify-web-prod'
+      packageForLinux: '$(Build.ArtifactStagingDirectory)/frontend.zip'
