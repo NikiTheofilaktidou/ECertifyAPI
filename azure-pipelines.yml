@@ -24,6 +24,14 @@ steps:
     workingDirectory: '$(Build.SourcesDirectory)/UI/ecertifyapi'
     displayName: Build frontend
 
+  - script: |
+      cp server.js dist/ecertfyapi/browser/server.js
+      cp package.json dist/ecertfyapi/browser/package.json
+      cd dist/ecertfyapi/browser
+      npm install --omit=dev
+    workingDirectory: '$(Build.SourcesDirectory)/UI/ecertifyapi'
+    displayName: Prepare Node server
+    
   - task: ArchiveFiles@2
     inputs:
       rootFolderOrFile: '$(Build.SourcesDirectory)/UI/ecertifyapi/dist/ecertfyapi/browser'
