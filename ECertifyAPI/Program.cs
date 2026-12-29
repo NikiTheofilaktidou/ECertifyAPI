@@ -60,14 +60,14 @@ namespace ECertifyAPI
 
             app.UseCors("AllowAll"); // Apply the CORS policy
             // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
+            //if (app.Environment.IsDevelopment())
+            //{
                 app.MapOpenApi();
                 app.UseSwaggerUi(options =>
                 {
                     options.DocumentPath = "/openapi/v1.json"; // for https://localhost:7251/swagger purposes since after asp.net core 9 they removed it
                 });
-            }
+            //}
 
             app.UseHttpsRedirection();
 
