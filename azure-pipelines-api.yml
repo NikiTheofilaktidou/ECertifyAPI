@@ -1,0 +1,33 @@
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    clean: true
+
+  - task: UseDotNet@2
+    displayName: Install .NET 10 SDK
+    inputs:
+      packageType: sdk
+      version: '10.x'
+
+  - script: dotnet restore ECertifyAPI/ECertifyAPI.csproj
+    displayName: Restore API dependencies
+
+  - script: dotnet publish ECertifyAPI/ECertifyAPI.csproj -c Release -o $(Build.ArtifactStagingDirectory)/api
+    displayName: Build and publish API
+
+  - task: AzureRmWebAppDeployment@5
+    displayName: Deploy API to Azure
+    inputs:
+      ConnectionType: AzureRM
+      azureSubscription: 'ecertify-deploy-connection'
+      appType: webAppLinux
+      WebAppName: 'ecertify-api-prod'
+      packageForLinux: '$(Build.ArtifactStagingDirectory)/api'
