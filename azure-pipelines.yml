@@ -56,3 +56,4 @@ steps:
       appType: webAppLinux
       WebAppName: 'ecertify-web-prod'
       packageForLinux: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+      startUpCommand: 'node server.js'
